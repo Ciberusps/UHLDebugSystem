@@ -135,7 +135,7 @@ void UUHLDebugSystemSettings::PostInitProperties()
 
 void UUHLDebugSystemSettings::PreEditChange(FProperty* PropertyAboutToChange)
 {
-    if (PropertyAboutToChange->GetName() == GET_MEMBER_NAME_CHECKED(UUHLDebugSystemSettings, EnabledDebugCategories))
+    if (PropertyAboutToChange && PropertyAboutToChange->GetName() == GET_MEMBER_NAME_CHECKED(UUHLDebugSystemSettings, EnabledDebugCategories))
     {
         LastEnabledDebugCategories = TMap(EnabledDebugCategories);
     }
